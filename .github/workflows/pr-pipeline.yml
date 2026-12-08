@@ -1,1 +1,36 @@
 
+name: PR-CI-Pipeline
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Print Runner Details
+        run: |
+          echo "GitHub Actions Pipeline Started"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+
+      - name: Validate Repository
+        run: |
+          echo "Checking repository files..."
+          ls -la
+          echo "Build validation successful"
+
